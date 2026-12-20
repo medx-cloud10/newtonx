@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NewtonX AI — مختبر الفيزياء</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1><span class="mark"></span>NewtonX AI — مختبر الفيزياء</h1>
+<p>محاكاة حقيقية بمعادلات نيوتن؛ كل الأرقام المعروضة تأتي من حالة المحاكاة الحالية.</p>
+</header>
+<nav class="tabs noprint" aria-label="التجارب"><div class="seg" role="tablist"><button role="tab" id="tI" aria-selected="true" type="button">المستوى المائل</button><button role="tab" id="tP" aria-selected="false" type="button">القذيفة</button></div><button id="bTheme" type="button">الوضع</button></nav>
+<main id="mainI">
+<section>
+<h2>الرسم والقوى</h2>
+<svg id="fig" role="img" aria-label="رسم المستوى المائل ومتجهات القوى"></svg>
+<p class="note">طول السهم تقريبي للمقارنة فقط (الطول المرئي ≠ المقدار)؛ القيمة الدقيقة مكتوبة في التسمية.</p>
+<div class="row noprint">
+<button class="go" id="bGo">تشغيل</button>
+<button id="bReset">إعادة ضبط</button>
+<label for="scale">مقياس الأسهم</label>
+<select id="scale"><option value="n">عادي</option><option value="m">مكبّر</option></select>
+</div>
+<div class="tog noprint" id="tog"></div>
+<div class="warn" id="warn" role="alert"></div>
+</section>
+
+<section class="noprint">
+<h2>المعطيات</h2>
+<fieldset class="dir"><legend>اتجاه حركة الجسم عند البدء</legend>
+<label><input type="radio" name="dir" value="up" checked> صعود (نحو أعلى المستوى)</label>
+<label><input type="radio" name="dir" value="down"> نزول (نحو أسفل المستوى)</label></fieldset>
+<fieldset class="dir"><legend>طبيعة السطح</legend>
+<label><input type="radio" name="surf" value="rough" checked> سطح خشن (احتكاك مؤثر: μs = 0.50 ، μk = 0.35)</label>
+<label><input type="radio" name="surf" value="smooth"> سطح أملس (بدون احتكاك: μs = μk = 0)</label></fieldset>
+<div id="ctls"></div>
+<p class="note">تُطبَّق السرعة الابتدائية عند «إعادة ضبط». سرعة العرض تغيّر ساعة التشغيل فقط، لا المعادلات.</p>
+</section>
+
+<section>
+<h2>القراءات الحية</h2>
+<div id="ro"></div>
+</section>
+
+<section>
+<h2>التحليل البياني</h2>
+<h3 class="gt">الموضع s بدلالة الزمن</h3>
+<canvas id="gs" role="img" aria-label="منحنى الموضع بدلالة الزمن"></canvas>
+<h3 class="gt">السرعة |v| بدلالة الزمن</h3>
+<canvas id="gv" role="img" aria-label="منحنى القيمة المطلقة للسرعة بدلالة الزمن"></canvas>
+<p class="note">تُعرض السرعة بقيمتها المطلقة |v| دون إشارة (الاتجاه يظهر في الرسم وفي الحالة). النقطة الملوّنة هي اللحظة الحالية.</p>
+<div class="row noprint">
+<button id="bPrint">طباعة التقرير</button>
+</div>
+</section>
+
+<section class="full noprint">
+<h2>المساعد (قواعد مبرمجة، وليس نموذجًا لغويًا)</h2>
+<div class="row">
+<button data-q="why">لماذا لا يتحرك الجسم؟</button>
+<button data-q="forces">اشرح القوى المؤثرة</button>
+<button data-q="graph">فسّر الرسم البياني الحالي</button>
+</div>
+<form class="row" id="qf"><label for="qi" style="align-self:center">سؤال حر</label><input type="text" id="qi" autocomplete="off"><button type="submit">اسأل</button></form>
+<div id="ans" aria-live="polite">اختر سؤالًا من الأزرار.</div>
+</section>
+</main>
+<main id="mainP" hidden>
+<section>
+<h2>مسار القذيفة</h2>
+<svg id="pfig" role="img" aria-label="مسار القذيفة في المعلم x و y مع متجهات السرعة ومركباتها"></svg>
+<p class="note">لا توجد مقاومة هواء: v<sub>x</sub> ثابتة، و v<sub>y</sub> تتغير بالتسارع g نحو الأسفل. طول السهم تقريبي للمقارنة (الطول المرئي ≠ المقدار) والقيمة الدقيقة في التسمية.</p>
+<div class="row noprint"><button class="go" id="pGo" type="button">تشغيل</button><button id="pReset" type="button">إعادة ضبط</button></div>
+<div class="tog noprint" id="ptog"></div>
+</section>
+<section class="noprint"><h2>المعطيات</h2><div id="pctls"></div></section>
+<section><h2>القراءات الحية</h2><div id="pro"></div></section>
+<section><h2>المعادلات والنتائج النظرية</h2><div id="pform"></div></section>
+<section class="full"><h2>التحليل البياني</h2>
+<div class="gtwo">
+<div><h3 class="gt">السرعة الأفقية vx بدلالة الزمن</h3><canvas id="pg3" role="img" aria-label="منحنى السرعة الأفقية بدلالة الزمن"></canvas></div>
+<div><h3 class="gt">السرعة العمودية vy بدلالة الزمن</h3><canvas id="pg1" role="img" aria-label="منحنى السرعة العمودية بدلالة الزمن"></canvas></div>
+<div><h3 class="gt">السرعة v بدلالة الزمن</h3><canvas id="pg2" role="img" aria-label="منحنى السرعة بدلالة الزمن"></canvas></div>
+</div>
+<p class="note">vy &gt; 0 أثناء الصعود و vy &lt; 0 أثناء الهبوط ؛ النقطة الملوّنة هي اللحظة الحالية.</p>
+</section>
+</main>
+<footer class="site-foot">
+<div class="ft-brand"><span class="mark"></span>NewtonX AI</div>
+<p class="ft-copy">© <span id="yr">2026</span> <bdi>MISSAOUI MOHAMED</bdi></p>
+<p class="ft-sub">مختبر فيزياء تفاعلي: المستوى المائل والقذيفة، مخصص للتعلّم والبحث العلمي.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

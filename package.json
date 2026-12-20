@@ -1,0 +1,10 @@
+{
+  "name": "newtonx-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NewtonX AI - laboratoire de physique interactif (plan incliné et projectile)",
+  "scripts": {
+    "test": "node tests/physics.test.js",
+    "start": "python -m http.server 8000"
+  }
+}
